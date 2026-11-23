@@ -1,10 +1,11 @@
 import torch 
 from torch import nn 
+from huggingface_hub import PyTorchModelHubMixin
 from .transformer_block import TransformerBlock
 from .normalization import LayerNorm
 
 
-class GPT(nn.Module):
+class GPT(nn.Module, PyTorchModelHubMixin):
 
     """
     GPT model for the Transformer model:
