@@ -1,0 +1,61 @@
+# Debug config - for quick testing and development
+# Use this to verify code runs before long training
+
+data:
+  train_file: "datasets/training/train.txt"
+  val_file: "datasets/training/validation.txt"
+  test_file: "datasets/training/test.txt"    # used only for the final reported numbers
+  batch_size: 2
+  max_length: 32
+  num_workers: 0
+  stride: 32
+  shuffle: true
+  drop_last: true
+
+training:
+  num_epochs: 1
+  initial_lr: 0.00003
+  peak_lr: 0.0003
+  weight_decay: 0.1
+  grad_clip: 1.0
+  seed: 42
+  warmup_steps: 50
+  mixed_precision: false
+
+optimizer:
+  betas: [0.9, 0.95]
+  eps: 1e-8
+
+scheduler:
+  hold_ratio: 0.5      # fraction of post-warmup steps held at peak LR
+  min_lr_ratio: 0.01   # final LR as a fraction of peak LR
+
+checkpointing:
+  save_every_steps: 1000
+  keep_last_n: 1
+  save_best: false
+  metric: "val_loss"
+
+early_stopping:
+  patience: 3
+  min_delta: 0.01
+
+evaluation:
+  eval_every_steps: 50      # fixed steps for quick debug runs
+  val_batches: null
+  sampling:                 # text generated each time a checkpoint is saved
+    max_new_tokens: 50
+    temperature: 0.9
+    top_k: 25
+    top_p: 0.95
+    repetition_penalty: 1.2
+  sample_prompts:
+    - "ኣብ ገለ እዋን"
+    - "ሰላም"
+
+logging:
+  log_every_steps: 25
+  progress_every_steps: 10   # progress bar refresh; reading loss forces a GPU sync
+  use_wandb: false
+  upload_checkpoints: false    # also upload checkpoint files to wandb (free tier: 5 GB)
+  log_parameter_stats: false

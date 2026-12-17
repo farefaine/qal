@@ -1,0 +1,66 @@
+data:
+  train_file: "datasets/training/train.txt"
+  val_file: "datasets/training/validation.txt"
+  test_file: "datasets/training/test.txt"    # used only for the final reported numbers
+  batch_size: 16
+  max_length: 128
+  num_workers: 0
+  stride: 128
+  shuffle: true
+  drop_last: false
+  use_mmap: false                        # tokenize once, cache to tokenized_dir, reuse across runs and GPUs
+  tokenized_dir: "datasets/tokenized"
+
+training:
+  num_epochs: 2
+  initial_lr: 0.00003
+  warmup_steps: 2000
+  peak_lr: 0.0003
+  weight_decay: 0.1
+  grad_clip: 1.0
+  seed: 42
+  mixed_precision: false
+  mixed_precision_dtype: "bfloat16"
+
+optimizer:
+  betas: [0.9, 0.95]
+  eps: 1e-8
+
+scheduler:
+  hold_ratio: 0.5      # fraction of post-warmup steps held at peak LR
+  min_lr_ratio: 0.01   # final LR as a fraction of peak LR
+
+checkpointing:
+  save_every_epochs: 1      # periodic checkpoint for resuming
+  save_every_steps: null    # set a number to override save_every_epochs
+  keep_last_n: 3
+  save_best: true
+  metric: "val_loss"
+
+evaluation:
+  eval_every_epochs: 0.25   # eval spacing in epochs, independent of run length
+  eval_every_steps: null    # set a number to override eval_every_epochs
+  val_batches: null         # null = full validation set
+  sampling:                 # text generated each time a checkpoint is saved
+    max_new_tokens: 50
+    temperature: 0.9
+    top_k: 25
+    top_p: 0.95
+    repetition_penalty: 1.2
+  sample_prompts:
+    - "ኣብ ገለ እዋን"
+    - "ወዲ 10 ዓመት ምስ ኮነ"
+    - "ኣብ ልዕሊ ሓደ ሰብ"
+
+logging:
+  log_every_steps: 500
+  progress_every_steps: 10   # progress bar refresh; reading loss forces a GPU sync
+  use_wandb: true
+  upload_checkpoints: false    # also upload checkpoint files to wandb (free tier: 5 GB)
+  wandb_project: "tigrinya-language-model"
+  log_parameter_stats: true    # per-group gradient norm, weight norm and update ratio, every log_every_steps
+
+
+early_stopping:
+  patience_epochs: 3        # stop after this many epochs without val improvement (converted to evals)
+  min_delta: 0.001
