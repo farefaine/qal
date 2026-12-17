@@ -7,6 +7,8 @@ next-token prediction, gradient clipping and a progress bar. It has no validatio
 loss, LR schedule, gradient accumulation, mixed precision or multi-GPU support.
 It shows the core loop end to end.
 
+For the full trainer, `train_model.py`, see [README.full-training.md](README.full-training.md).
+
 ## Prerequisites
 
 Run everything from the project root.

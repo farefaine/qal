@@ -9,7 +9,7 @@ Tigrinya language model pretraining: data pipeline, tokenization, training, and 
 | 1 | `data/` | ✅ Complete |
 | 2 | `tokenization/` | ✅ Complete |
 | 3 | `model/` | ✅ Complete |
-| 4 | `training/` | Coming soon |
+| 4 | `training/` | ✅ Complete |
 | 5 | `inference/` | Coming soon |
 
 ## Quickstart
@@ -20,6 +20,7 @@ Tigrinya language model pretraining: data pipeline, tokenization, training, and 
 git clone https://github.com/farefaine/qal.git
 cd qal
 pip install -r requirements.txt
+pip install -e .
 ```
 
 **2. Download raw data**
@@ -47,7 +48,7 @@ qal/
 ├── artifacts/      # Generated outputs (gitignored except README docs)
 ├── tokenization/   # Tokenizer training and analysis
 ├── model/          # Model architecture
-├── training/       # Training loop and configuration (coming soon)
+├── training/       # Training scripts and modules
 ├── inference/      # Inference and serving (coming soon)
 ├── notebooks/      # Exploration and analysis
 └── config/         # Configuration files
@@ -64,9 +65,19 @@ See [tokenization/README.md](tokenization/README.md) for tokenizer training docu
 ## Model Architecture
 
 Qal uses a GPT-2-style decoder-only transformer implemented in PyTorch.
-The architecture is published; training code and trained weights are not included in this release.
 
 See [model/README.md](model/README.md) for the components, an example configuration, and usage.
+
+## Training
+
+`training/train_model.py` trains any of the five model sizes from the YAML configs in `config/`.
+
+See [training/README.full-training.md](training/README.full-training.md) for the options, the settings
+of the released models, and resuming. [training/README.md](training/README.md) covers the minimal
+training loop.
+
+The five trained models are on Hugging Face in the
+[Qal collection](https://huggingface.co/collections/farefaine/qal-6af6c2853ef821d878b6b9ea).
 
 ## Learn More
 
